@@ -46,7 +46,7 @@ class NeuralSDE(nn.Module):
         velocity_type: "potential" (v = -nabla phi) or "free" (v = MLP output).
         velocity_time_dependent: If True, velocity depends on (t, x).
         activity_time_dependent: If True, activity beta depends on (t, x).
-        alpha: Relative death fraction in [0, 1]. Default 0.0 (pure proliferation).
+        alpha: Relative death fraction in [0, 1]. Default 0.5.
         r0: Baseline turnover scale. Default 1.0.
     """
 
@@ -57,20 +57,20 @@ class NeuralSDE(nn.Module):
         self,
         in_out_dim,
         sigma=0.05,
-        delta=0.1,
-        alpha=0.0,
+        delta=0.2,
+        alpha=0.5,
         r0=1.0,
         # Velocity config
         velocity_type="potential",
         velocity_time_dependent=False,
         velocity_hidden_dim=64,
         velocity_n_hiddens=4,
-        velocity_activation="tanh",
+        velocity_activation="silu",
         # Activity config
-        activity_time_dependent=False,
+        activity_time_dependent=True,
         activity_hidden_dim=64,
         activity_n_hiddens=3,
-        activity_activation="tanh",
+        activity_activation="silu",
     ):
         super().__init__()
         self.in_out_dim = in_out_dim

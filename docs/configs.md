@@ -1,7 +1,7 @@
 # scDIVIDE Config Reference
 
 `train_loop` accepts several config dicts. Only `train_config` is required; the
-rest fall back to the defaults shown below. The defaults are tuned for the
+rest fall back to the defaults shown below. The defaults are for the
 **mouse hematopoiesis** dataset — for the three-gene dataset, use the
 hyperparameters reported in the manuscript.
 
@@ -33,16 +33,18 @@ results = train_loop(
 |---|---|---|
 | `in_out_dim` | — | Data dimensionality (required) |
 | `sigma` | `0.05` | Baseline diffusion |
-| `delta` | `0.1` | Offspring displacement scale |
-| `alpha` | `0.0` | Death-to-birth ratio ∈ [0, 1] |
+| `delta` | `0.2` | Offspring displacement scale |
+| `alpha` | `0.5` | Death-to-birth ratio ∈ [0, 1] |
 | `r0` | `1.0` | Baseline activity scale |
 | `velocity_type` | `"potential"` | `"potential"` (`v = -∇φ`) or `"free"` (MLP) |
 | `velocity_time_dependent` | `False` | `v(x)` vs `v(t, x)` |
-| `activity_time_dependent` | `False` | `β(x)` vs `β(t, x)` |
+| `activity_time_dependent` | `True` | `β(x)` vs `β(t, x)` |
 | `velocity_hidden_dim` | `64` | Hidden width of velocity/potential MLP |
 | `velocity_n_hiddens` | `4` | Hidden depth of velocity/potential MLP |
 | `activity_hidden_dim` | `64` | Hidden width of activity MLP |
 | `activity_n_hiddens` | `3` | Hidden depth of activity MLP |
+| `velocity_activation` | `"silu"` | Velocity/potential MLP activation |
+| `activity_activation` | `"silu"` | Activity MLP activation |
 
 ---
 
@@ -52,7 +54,7 @@ results = train_loop(
 |---|---|---|
 | `niters` | — | Number of training iterations (required) |
 | `num_samples` | — | Particles per iteration (required) |
-| `gradient_clip` | `None` | Max grad norm/value (no clipping if `None`/0) |
+| `gradient_clip` | `1.0` | Max grad norm/value (no clipping if `None`/0) |
 | `gradient_clip_type` | `"norm"` | `"norm"` or `"value"` |
 
 ---
@@ -84,8 +86,8 @@ results = train_loop(
 
 | Key | Default | Description |
 |---|---|---|
-| `type` | `"adam"` | `adam`, `adamw`, `rmsprop`, `sgd`, `radam`, `nadam` |
-| `lr` | `1e-3` | Learning rate |
+| `type` | `"rmsprop"` | `adam`, `adamw`, `rmsprop`, `sgd`, `radam`, `nadam` |
+| `lr` | `0.005` | Learning rate |
 | `weight_decay` | `0.0` | L2 weight decay |
 | `momentum` | `0.0` | (SGD only) |
 
@@ -132,4 +134,4 @@ where `m_k = exp(lnw_k)`.
 | Key | Default | Description |
 |---|---|---|
 | `verbose` | `True` | Print progress |
-| `print_every` | `10` | Log interval (iterations) |
+| `print_every` | `50` | Log interval (iterations) |

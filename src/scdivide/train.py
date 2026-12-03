@@ -60,8 +60,8 @@ def build_optimizer(func, optimizer_config):
 
     Supported types: adam, adamw, rmsprop, sgd, radam, nadam.
     """
-    opt_type = optimizer_config.get("type", "adam").lower()
-    lr = optimizer_config.get("lr", 1e-3)
+    opt_type = optimizer_config.get("type", "rmsprop").lower()
+    lr = optimizer_config.get("lr", 0.005)
     wd = optimizer_config.get("weight_decay", 0.0)
 
     if opt_type == "rmsprop":
@@ -316,11 +316,11 @@ def train_loop(
     output_config = output_config or {}
     reg_config = reg_config or {}
     verbose = output_config.get("verbose", True)
-    print_every = output_config.get("print_every", 10)
+    print_every = output_config.get("print_every", 50)
 
     niters = train_config["niters"]
     num_samples = train_config["num_samples"]
-    gradient_clip = train_config.get("gradient_clip", None)
+    gradient_clip = train_config.get("gradient_clip", 1.0)
     gradient_clip_type = train_config.get("gradient_clip_type", "norm")
 
     optimizer = build_optimizer(func, optimizer_config)
